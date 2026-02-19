@@ -42,14 +42,30 @@
         },
         {
           "id": "cmd-5",
+          "comment": "Prüft, ob der Button überhaupt vorhanden ist",
+          "command": "executeScript",
+          "target": "var btn = document.querySelector('ytd-subscribe-button-renderer button'); if (!btn) { console.warn('WARNUNG: Abo-Button auf dieser Seite nicht gefunden: ' + window.location.href); return false; } return true;",
+          "targets": [],
+          "value": "buttonExists"
+        },
+        {
+          "id": "cmd-6",
+          "comment": "Nur fortfahren, wenn der Button existiert",
+          "command": "if",
+          "target": "${buttonExists}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cmd-7",
           "comment": "Prüft gezielt im Subscribe-Renderer, ob bereits abonniert wurde",
           "command": "executeScript",
-          "target": "var btn = document.querySelector('ytd-subscribe-button-renderer button'); if (btn) { var text = btn.textContent.trim(); if (text === 'Abonniert' || text === 'Subscribed' || btn.hasAttribute('subscribed') || btn.getAttribute('aria-pressed') === 'true') { return true; } } return false;",
+          "target": "var btn = document.querySelector('ytd-subscribe-button-renderer button'); var text = btn.textContent.trim(); if (text === 'Abonniert' || text === 'Subscribed' || btn.hasAttribute('subscribed') || btn.getAttribute('aria-pressed') === 'true') { return true; } return false;",
           "targets": [],
           "value": "isAlreadySubscribed"
         },
         {
-          "id": "cmd-6",
+          "id": "cmd-8",
           "comment": "Führt Klick nur aus, wenn nicht bereits abonniert",
           "command": "if",
           "target": "!${isAlreadySubscribed}",
@@ -57,15 +73,15 @@
           "value": ""
         },
         {
-          "id": "cmd-7",
+          "id": "cmd-9",
           "comment": "Sucht den korrekten Abo-Button und klickt ihn",
           "command": "executeScript",
-          "target": "var btn = document.querySelector('ytd-subscribe-button-renderer button'); if (btn) { var text = btn.textContent.trim(); if (text === 'Abonnieren' || text === 'Subscribe') { btn.click(); return true; } } return false;",
+          "target": "var btn = document.querySelector('ytd-subscribe-button-renderer button'); var text = btn.textContent.trim(); if (text === 'Abonnieren' || text === 'Subscribe') { btn.click(); return true; } return false;",
           "targets": [],
           "value": "clickAttempted"
         },
         {
-          "id": "cmd-8",
+          "id": "cmd-10",
           "comment": "Wartet auf die Verarbeitung durch YouTube",
           "command": "pause",
           "target": "2000",
@@ -73,23 +89,23 @@
           "value": ""
         },
         {
-          "id": "cmd-9",
+          "id": "cmd-11",
           "comment": "Verifiziert den neuen Status",
           "command": "executeScript",
-          "target": "var btn = document.querySelector('ytd-subscribe-button-renderer button'); if (btn) { var text = btn.textContent.trim(); if (text === 'Abonniert' || text === 'Subscribed') { return true; } } return false;",
+          "target": "var btn = document.querySelector('ytd-subscribe-button-renderer button'); var text = btn.textContent.trim(); if (text === 'Abonniert' || text === 'Subscribed') { return true; } return false;",
           "targets": [],
           "value": "verifySuccess"
         },
         {
-          "id": "cmd-10",
+          "id": "cmd-12",
           "comment": "Statusmeldung in der Browser-Konsole ausgeben",
           "command": "executeScript",
-          "target": "if (${verifySuccess}) { console.log('ERFOLG: ' + window.location.href); } else { console.error('FEHLER: Abo-Button gefunden, aber Status änderte sich nicht für ' + window.location.href); }",
+          "target": "if (${verifySuccess}) { console.log('%c ERFOLG: ' + window.location.href, 'color: #2ecc71; font-weight: bold'); } else { console.error('%c FEHLER: Abo-Status änderte sich nicht: ' + window.location.href, 'color: #e74c3c; font-weight: bold'); }",
           "targets": [],
           "value": ""
         },
         {
-          "id": "cmd-11",
+          "id": "cmd-13",
           "comment": "",
           "command": "end",
           "target": "",
@@ -97,7 +113,39 @@
           "value": ""
         },
         {
-          "id": "cmd-12",
+          "id": "cmd-14",
+          "comment": "Zusatzlog für bereits abonnierte Kanäle",
+          "command": "if",
+          "target": "${isAlreadySubscribed}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cmd-15",
+          "comment": "",
+          "command": "executeScript",
+          "target": "console.log('%c BEREITS ABONNIERT: ' + window.location.href, 'color: #3498db')",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cmd-16",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cmd-17",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cmd-18",
           "comment": "Ende der Schleife",
           "command": "end",
           "target": "",
