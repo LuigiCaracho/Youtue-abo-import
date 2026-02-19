@@ -1,0 +1,126 @@
+{
+  "id": "5a8b7c6d-1234-4567-890a-bcdef1234567",
+  "version": "2.0",
+  "name": "YouTube Auto Abo - Part 6",
+  "url": "https://www.youtube.com",
+  "tests": [
+    {
+      "id": "11112222-3333-4444-5555-666677778888",
+      "name": "Alle Abonnieren",
+      "commands": [
+        {
+          "id": "cmd-1",
+          "comment": "Initialisiert die Liste der Kanäle (wird vom Python-Skript befüllt)",
+          "command": "executeScript",
+          "target": "return [{\"url\": \"http://www.youtube.com/channel/UCVtnG15ufdzur71RqfqNSOg\"}, {\"url\": \"http://www.youtube.com/channel/UCVyx4HhDowwspssrwuNeTZg\"}, {\"url\": \"http://www.youtube.com/channel/UCW95xJRXLFsbMPXA9RS2ljA\"}, {\"url\": \"http://www.youtube.com/channel/UCWFKCr40YwOZQx8FHU_ZqqQ\"}, {\"url\": \"http://www.youtube.com/channel/UCWPB0WpnMIy-g7zncwIhvQg\"}, {\"url\": \"http://www.youtube.com/channel/UCWSDvz-h5siMwjjQ_-W8Qng\"}, {\"url\": \"http://www.youtube.com/channel/UCWZM2pSS9toJ5tWXPBk6jCA\"}, {\"url\": \"http://www.youtube.com/channel/UCWizIdwZdmr43zfxlCktmNw\"}, {\"url\": \"http://www.youtube.com/channel/UCWjJsRjG_KIHlAr0jRr7big\"}, {\"url\": \"http://www.youtube.com/channel/UCWqW23Ko6dbscptZYyQE-8A\"}, {\"url\": \"http://www.youtube.com/channel/UCWqlAk2AsB_g80-_wyRqZpA\"}, {\"url\": \"http://www.youtube.com/channel/UCX3eufnI7A2I7IkKHZn8KSQ\"}, {\"url\": \"http://www.youtube.com/channel/UCXF0YCBWewAj3RytJUAivGA\"}, {\"url\": \"http://www.youtube.com/channel/UCXF6DMVLIVRr2OQAqyfEGeg\"}, {\"url\": \"http://www.youtube.com/channel/UCXKH52cGX4rtK_X-q1GH02Q\"}, {\"url\": \"http://www.youtube.com/channel/UCXOI0PTGVtf2JkybJfdWRig\"}, {\"url\": \"http://www.youtube.com/channel/UCXP00VVxFc-mFc0e0scW1Ag\"}, {\"url\": \"http://www.youtube.com/channel/UCXX3HIe6V2ijGu2MY3yNqZA\"}, {\"url\": \"http://www.youtube.com/channel/UCXbsK_xxbXR13qDLBsIfc8A\"}, {\"url\": \"http://www.youtube.com/channel/UCXgxNzAgZ1GExhTW4X1mUrg\"}, {\"url\": \"http://www.youtube.com/channel/UCXuqSBlHAE6Xw-yeJA0Tunw\"}, {\"url\": \"http://www.youtube.com/channel/UCY1kMZp36IQSyNx_9h4mpCg\"}, {\"url\": \"http://www.youtube.com/channel/UCYBARVyitZWkFKovnC2jf2g\"}, {\"url\": \"http://www.youtube.com/channel/UCYBr4TNrzSjpGkDvSu-wBdA\"}, {\"url\": \"http://www.youtube.com/channel/UCYIEv9W7RmdpvFkHX7IEmyg\"}, {\"url\": \"http://www.youtube.com/channel/UCYJ61XIK64sp6ZFFS8sctxw\"}, {\"url\": \"http://www.youtube.com/channel/UCYLf5YEC59GX69au3yb1-KQ\"}, {\"url\": \"http://www.youtube.com/channel/UCYLnawaM-36HncBBUeWrlGA\"}, {\"url\": \"http://www.youtube.com/channel/UCYRkq7GwQm0ezrhFJOZPO9Q\"}, {\"url\": \"http://www.youtube.com/channel/UCYVWPJf1p17RSevSSZgHNew\"}, {\"url\": \"http://www.youtube.com/channel/UCYXZkXt3qNRyK5hebGgSqjA\"}, {\"url\": \"http://www.youtube.com/channel/UCYZF5O8GEUyYq8BS2m0zL4w\"}, {\"url\": \"http://www.youtube.com/channel/UCYdXHOv7srjm-ZsNsTcwbBw\"}, {\"url\": \"http://www.youtube.com/channel/UCYeiozh-4QwuC1sjgCmB92w\"}, {\"url\": \"http://www.youtube.com/channel/UCYhWC__2ZbGluFttoHZ7lBA\"}, {\"url\": \"http://www.youtube.com/channel/UCYjEGLq1z4M_dd4a_YwUn2g\"}, {\"url\": \"http://www.youtube.com/channel/UCYrhD43fAJcNe2oNUqRGQrw\"}, {\"url\": \"http://www.youtube.com/channel/UCYt9-vWEXVYuj1PKVTnHCFA\"}, {\"url\": \"http://www.youtube.com/channel/UCYuQjtwffrSIzfswH3V24mQ\"}, {\"url\": \"http://www.youtube.com/channel/UCYzDxP1khSfZ5TWnz88O-Vw\"}, {\"url\": \"http://www.youtube.com/channel/UCZ72zDm2feverqV7qAbNH7Q\"}, {\"url\": \"http://www.youtube.com/channel/UCZ794guEEqxS7Pyr-QT1PGQ\"}, {\"url\": \"http://www.youtube.com/channel/UCZH94s66wDOTspVoKI7EYpg\"}, {\"url\": \"http://www.youtube.com/channel/UCZJxnraUMX4BXGCFTZO14xw\"}, {\"url\": \"http://www.youtube.com/channel/UCZNTsLA6t6bRoj-5QRmqt_w\"}, {\"url\": \"http://www.youtube.com/channel/UCZTMvlskGKEC0ZDxHgSB_1g\"}, {\"url\": \"http://www.youtube.com/channel/UCZVykH92QVK__cMUE1JqJnQ\"}, {\"url\": \"http://www.youtube.com/channel/UCZc7vLpU2xw-2_a92k2cQtg\"}, {\"url\": \"http://www.youtube.com/channel/UCZdA75WNbraEB22cqXqvKAQ\"}, {\"url\": \"http://www.youtube.com/channel/UCZi0oII2ua_I-fEnHdg3U2A\"}, {\"url\": \"http://www.youtube.com/channel/UCZsju7B_9h-uEIQQcIh40Vg\"}, {\"url\": \"http://www.youtube.com/channel/UC_-HWQDxWNqEimlma9cJoIA\"}, {\"url\": \"http://www.youtube.com/channel/UC_-hYjoNe4PJNFa9iZ4lraA\"}, {\"url\": \"http://www.youtube.com/channel/UC_1awbvccFZOnVRjAIkCG7Q\"}, {\"url\": \"http://www.youtube.com/channel/UC_7aK9PpYTqt08ERh1MewlQ\"}, {\"url\": \"http://www.youtube.com/channel/UC_DW4y1uBL0SPbL19sR8ylg\"}, {\"url\": \"http://www.youtube.com/channel/UC_E4px0RST-qFwXLJWBav8Q\"}, {\"url\": \"http://www.youtube.com/channel/UC_EZd3lsmxudu3IQzpTzOgw\"}, {\"url\": \"http://www.youtube.com/channel/UC_EzCruiFF-QNJCkBOSCYhA\"}, {\"url\": \"http://www.youtube.com/channel/UC_FunjcbYHrtadR0cKMTyig\"}, {\"url\": \"http://www.youtube.com/channel/UC_I72FLnB2ubZamEqkQE56A\"}, {\"url\": \"http://www.youtube.com/channel/UC_ID-A3YnSQXCwyIcCs9QFw\"}, {\"url\": \"http://www.youtube.com/channel/UC_QteyvNZKtK5qPWlPbrl-Q\"}, {\"url\": \"http://www.youtube.com/channel/UC_QxvZ1ENKeiCFopTHL1LQQ\"}, {\"url\": \"http://www.youtube.com/channel/UC_S45UpAYVuc0fYEcHN9BVQ\"}, {\"url\": \"http://www.youtube.com/channel/UC_SwkOUxFPn5Bm2FyD56Bmw\"}, {\"url\": \"http://www.youtube.com/channel/UC_WA7w7TmccwGEiyRjch2Nw\"}, {\"url\": \"http://www.youtube.com/channel/UC_bMh2cqdwioGicb_zbdevw\"}, {\"url\": \"http://www.youtube.com/channel/UC_gSotrFVZ_PiAxo3fTQVuQ\"}, {\"url\": \"http://www.youtube.com/channel/UC_kH5ltlZdtFAY2qV_lp2xA\"}, {\"url\": \"http://www.youtube.com/channel/UC_kXrYB-00uPaJvpRVrMilg\"}, {\"url\": \"http://www.youtube.com/channel/UC_mmaVYaFmlfdxuKb6U69Yw\"}, {\"url\": \"http://www.youtube.com/channel/UCa6MrbUIRURlH-sd2humQvw\"}, {\"url\": \"http://www.youtube.com/channel/UCaG7h81lDFisvQvy2TO_W8w\"}, {\"url\": \"http://www.youtube.com/channel/UCaGq5KWy8IkqrXB6_-Uq4Qw\"}, {\"url\": \"http://www.youtube.com/channel/UCaH02uiAaEbNmNjEfN0NT_w\"}, {\"url\": \"http://www.youtube.com/channel/UCaR5jQHRxUrGIe2Vs2-H3PA\"}, {\"url\": \"http://www.youtube.com/channel/UCafJBX8UFVEaSi0aKMa55-g\"}, {\"url\": \"http://www.youtube.com/channel/UCafxR2HWJRmMfSdyZXvZMTw\"}, {\"url\": \"http://www.youtube.com/channel/UCakAg8hC_RFJm4RI3DlD7SA\"}, {\"url\": \"http://www.youtube.com/channel/UCapOTd3HiAiLl17aDgGy8UQ\"}, {\"url\": \"http://www.youtube.com/channel/UCapOw5RNi_Ha31kpmntW5sQ\"}, {\"url\": \"http://www.youtube.com/channel/UCaqcvH8EvUtePORpN03jLMg\"}, {\"url\": \"http://www.youtube.com/channel/UCarEovlrD9QY-fy-Z6apIDQ\"}, {\"url\": \"http://www.youtube.com/channel/UCas7ppODe4OPe4itjqFF9og\"}, {\"url\": \"http://www.youtube.com/channel/UCb-cM927p9tWkqmpOrBabOQ\"}, {\"url\": \"http://www.youtube.com/channel/UCb0-X7G4bsL4JXFnwnJlFKw\"}, {\"url\": \"http://www.youtube.com/channel/UCb31gOY6OD8ES0zP8M0GhAw\"}, {\"url\": \"http://www.youtube.com/channel/UCb5TfGtSgvNPVPQawfCFuAw\"}, {\"url\": \"http://www.youtube.com/channel/UCb8Rde3uRL1ohROUVg46h1A\"}, {\"url\": \"http://www.youtube.com/channel/UCbEEGxGOC9NOj6MtBX7dfag\"}, {\"url\": \"http://www.youtube.com/channel/UCbGWcuCMErvWr004e461Erw\"}, {\"url\": \"http://www.youtube.com/channel/UCbKWv2x9t6u8yZoB3KcPtnw\"}, {\"url\": \"http://www.youtube.com/channel/UCbO8YtyyhOdb1lEjDxBInvQ\"}, {\"url\": \"http://www.youtube.com/channel/UCbP-VaqDLVVcRdQnDTSGsZw\"}, {\"url\": \"http://www.youtube.com/channel/UCbQlyWl5WfRopc001LngHjA\"}, {\"url\": \"http://www.youtube.com/channel/UCbRGdlbuybpceE6NnUUjVdw\"}, {\"url\": \"http://www.youtube.com/channel/UCbT9KeTO_xETnqqsp5oQ3UA\"}, {\"url\": \"http://www.youtube.com/channel/UCbX3YkedQunLt7EQAdVxh7w\"}, {\"url\": \"http://www.youtube.com/channel/UCbbQalJ4OaC0oQ0AqRaOJ9g\"}]",
+          "targets": [],
+          "value": "subsList"
+        },
+        {
+          "id": "cmd-2",
+          "comment": "Startet die Schleife über alle Kanäle",
+          "command": "forEach",
+          "target": "subsList",
+          "targets": [],
+          "value": "sub"
+        },
+        {
+          "id": "cmd-3",
+          "comment": "Öffnet den YouTube Kanal",
+          "command": "open",
+          "target": "${sub.url}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cmd-4",
+          "comment": "Wartet kurz, bis die Seite geladen ist",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cmd-5",
+          "comment": "Prüft, ob der Button 'Abonniert' (oder 'Subscribed') bereits da ist",
+          "command": "executeScript",
+          "target": "var btns = document.querySelectorAll('button'); for (var i = 0; i < btns.length; i++) { var text = btns[i].textContent.trim(); if (text === 'Abonniert' || text === 'Subscribed' || text.includes('Abonnement beenden')) { return true; } } return false;",
+          "targets": [],
+          "value": "isAlreadySubscribed"
+        },
+        {
+          "id": "cmd-6",
+          "comment": "Nur klicken, wenn noch nicht abonniert",
+          "command": "if",
+          "target": "!${isAlreadySubscribed}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cmd-7",
+          "comment": "Klick auf den Abo-Button",
+          "command": "executeScript",
+          "target": "var btns = document.querySelectorAll('button'); for (var i = 0; i < btns.length; i++) { var text = btns[i].textContent.trim(); if (text === 'Abonnieren' || text === 'Subscribe') { btns[i].click(); return true; } } return false;",
+          "targets": [],
+          "value": "clickSuccessful"
+        },
+        {
+          "id": "cmd-8",
+          "comment": "Kurze Pause nach dem Klick zur Verarbeitung",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cmd-9",
+          "comment": "Verifikation: Prüfen, ob der Status sich geändert hat",
+          "command": "executeScript",
+          "target": "var btns = document.querySelectorAll('button'); for (var i = 0; i < btns.length; i++) { var text = btns[i].textContent.trim(); if (text === 'Abonniert' || text === 'Subscribed') { return true; } } return false;",
+          "targets": [],
+          "value": "verifySuccess"
+        },
+        {
+          "id": "cmd-10",
+          "comment": "Fehlermeldung in der Konsole, falls es nicht geklappt hat",
+          "command": "executeScript",
+          "target": "if (!${verifySuccess}) { console.error('Fehler: Abo für ' + window.location.href + ' konnte nicht bestätigt werden!'); } else { console.log('Erfolg: ' + window.location.href + ' abonniert.'); }",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cmd-11",
+          "comment": "Ende des 'If' Blocks",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cmd-12",
+          "comment": "Ende der Schleife",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "aaaa-bbbb-cccc-dddd",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "11112222-3333-4444-5555-666677778888"
+      ]
+    }
+  ],
+  "urls": [
+    "https://www.youtube.com"
+  ],
+  "plugins": []
+}

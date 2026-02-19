@@ -1,18 +1,19 @@
+import copy
 import csv
 import json
 import os
-import sys
 
 # Configuration: Update these paths if necessary
 CSV_FILE = "Abos.csv"
-SIDE_FILE = "youtube_automation.side"
-OUTPUT_FILE = "youtube_automation_updated.side"
+SIDE_TEMPLATE_FILE = "youtube_automation.side"
+BATCH_SIZE = 100
 
 
 def sync_subscriptions():
     """
     Reads YouTube channel URLs from a Google Takeout CSV file and
-    updates a Selenium IDE (.side) project file with the subscription list.
+    updates the Selenium IDE (.side) project file, splitting it into
+    multiple batch files if there are many subscriptions.
     """
 
     # 1. Load URLs from CSV
@@ -32,53 +33,70 @@ def sync_subscriptions():
                 if len(row) >= 2:
                     urls.append({"url": row[1]})
 
-        print(f"Successfully read {len(urls)} subscriptions from {CSV_FILE}.")
+        total_urls = len(urls)
+        print(f"Successfully read {total_urls} subscriptions from {CSV_FILE}.")
     except Exception as e:
         print(f"Error reading CSV: {e}")
         return
 
-    # 2. Prepare the JavaScript return statement for Selenium IDE
-    # We generate a JSON string of the URLs list. json.dump() later handles
-    # the necessary escaping for the .side file format.
-    target_value = "return " + json.dumps(urls)
-
-    # 3. Load and update the Selenium IDE (.side) file
-    if not os.path.exists(SIDE_FILE):
-        print(f"Error: Selenium project file '{SIDE_FILE}' not found.")
+    # 2. Load the Selenium IDE (.side) template
+    if not os.path.exists(SIDE_TEMPLATE_FILE):
+        print(
+            f"Error: Selenium project template file '{SIDE_TEMPLATE_FILE}' not found."
+        )
         return
 
     try:
-        with open(SIDE_FILE, "r", encoding="utf-8") as f:
-            side_data = json.load(f)
+        with open(SIDE_TEMPLATE_FILE, "r", encoding="utf-8") as f:
+            template_data = json.load(f)
+    except Exception as e:
+        print(f"Error reading template: {e}")
+        return
 
-        # Locate the command that initializes 'subsList'
+    # 3. Create Batches
+    for i in range(0, total_urls, BATCH_SIZE):
+        batch_urls = urls[i : i + BATCH_SIZE]
+        batch_num = (i // BATCH_SIZE) + 1
+        output_filename = f"youtube_automation_part{batch_num}.side"
+
+        # Create a deep copy of the template for this batch
+        batch_data = copy.deepcopy(template_data)
+        batch_data["name"] = f"YouTube Auto Abo - Part {batch_num}"
+
+        # Prepare the JavaScript return statement
+        target_value = "return " + json.dumps(batch_urls)
+
+        # Update the 'subsList' command
         updated = False
-        for test in side_data.get("tests", []):
-            for command in test.get("commands", []):
-                if (
-                    command.get("value") == "subsList"
-                    and command.get("command") == "executeScript"
-                ):
-                    command["target"] = target_value
-                    updated = True
-                    break
+        for test in batch_data.get("tests", []):
+            if test.get("name") == "Alle Abonnieren":
+                for command in test.get("commands", []):
+                    if (
+                        command.get("value") == "subsList"
+                        and command.get("command") == "executeScript"
+                    ):
+                        command["target"] = target_value
+                        updated = True
+                        break
             if updated:
                 break
 
-        if not updated:
-            print("Warning: Could not find the 'subsList' command in the .side file.")
-            print("Falling back to updating the first command of the first test...")
-            side_data["tests"][0]["commands"][0]["target"] = target_value
+        # Fallback if command not found by name
+        if not updated and batch_data.get("tests"):
+            batch_data["tests"][0]["commands"][0]["target"] = target_value
 
-        # 4. Save the updated .side file
-        with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-            json.dump(side_data, f, indent=2, ensure_ascii=False)
+        # 4. Save the batch file
+        try:
+            with open(output_filename, "w", encoding="utf-8") as f:
+                json.dump(batch_data, f, indent=2, ensure_ascii=False)
+            print(f"Created '{output_filename}' with {len(batch_urls)} channels.")
+        except Exception as e:
+            print(f"Error saving {output_filename}: {e}")
 
-        print(f"Success! Created '{OUTPUT_FILE}' with {len(urls)} channels.")
-        print("You can now import this file into the Selenium IDE browser extension.")
-
-    except Exception as e:
-        print(f"Error updating .side file: {e}")
+    print(
+        "\nSync complete! Import the generated .side files one by one into Selenium IDE."
+    )
+    print("It is recommended to run one part at a time to avoid browser issues.")
 
 
 if __name__ == "__main__":
